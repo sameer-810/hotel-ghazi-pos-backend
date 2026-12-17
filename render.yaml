@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: al-gazi-pos-backend
+    name: hotel-ghazi-pos-backend
     runtime: node
     buildCommand: npm install
     startCommand: npm start
@@ -22,7 +22,7 @@ services:
       - key: FRONTEND_ORIGIN
         sync: false
       - key: PUBLIC_API_URL
-        value: https://al-gazi-pos-backend.onrender.com
+        value: https://hotel-ghazi-pos-backend.onrender.com
       # Menu images. The same Cloudinary account as Al-Farooq is fine (separate al-gazi/ folder).
       - key: CLOUDINARY_CLOUD_NAME
         sync: false
