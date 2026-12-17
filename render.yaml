@@ -1,6 +1,6 @@
 services:
   - type: web
-    name: al-gazi-api
+    name: al-gazi-pos-backend
     runtime: node
     rootDir: backend
     buildCommand: npm install
@@ -21,6 +21,15 @@ services:
       - key: PLATFORM_ADMIN_PASSWORD
         sync: false
       - key: FRONTEND_ORIGIN
+        sync: false
+      - key: PUBLIC_API_URL
+        value: https://al-gazi-pos-backend.onrender.com
+      # Menu images. The same Cloudinary account as Al-Farooq is fine (separate al-gazi/ folder).
+      - key: CLOUDINARY_CLOUD_NAME
+        sync: false
+      - key: CLOUDINARY_API_KEY
+        sync: false
+      - key: CLOUDINARY_API_SECRET
         sync: false
       # Automatic daily backup email (optional). A Gmail address and its Google "App password".
       - key: SMTP_USER
