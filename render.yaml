@@ -1,0 +1,32 @@
+services:
+  - type: web
+    name: al-gazi-api
+    runtime: node
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    port: 10000
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_URI
+        sync: false
+      - key: MONGODB_DB
+        value: al_gazi
+      - key: JWT_SECRET
+        generateValue: true
+      - key: PLATFORM_ADMIN_EMAIL
+        sync: false
+      - key: PLATFORM_ADMIN_PASSWORD
+        sync: false
+      - key: FRONTEND_ORIGIN
+        sync: false
+      # Automatic daily backup email (optional). A Gmail address and its Google "App password".
+      - key: SMTP_USER
+        sync: false
+      - key: SMTP_PASS
+        sync: false
+      # Secret the nightly scheduler (cron-job.org) sends to /api/cron/daily-backup.
+      - key: CRON_SECRET
+        generateValue: true
